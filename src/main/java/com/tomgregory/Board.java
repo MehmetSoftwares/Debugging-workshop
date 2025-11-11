@@ -22,7 +22,7 @@ public class Board {
     }
 
     public boolean isSunk() {
-        return hitCount > BATTLESHIP_LENGTH;
+        return hitCount >=  BATTLESHIP_LENGTH;
     }
 
     public void reveal() {
@@ -45,9 +45,20 @@ public class Board {
         return grid.length;
     }
 
-    private void addBattleship() {
-        Point startPoint = randomGridPoint();
-        Point endPoint = calculateEndPoint(startPoint);
+  private boolean isWithinGrid(Point point) {
+    if (point == null) return false;
+    return point.x >= 0 && point.y >= 0 && point.x < grid.length && point.y < grid.length;
+  }
+
+
+  private void addBattleship() {
+        Point startPoint;
+        Point endPoint;
+
+        do {
+              startPoint = randomGridPoint();
+              endPoint = calculateEndPoint(startPoint);
+        } while (!isWithinGrid(endPoint));
 
         for (int x = startPoint.x; x < endPoint.x + 1; x++) {
             for (int y = startPoint.y; y < endPoint.y + 1; y++) {
@@ -77,6 +88,6 @@ public class Board {
     }
 
     private static int getRandomInteger(int maxValue) {
-        return new Random().nextInt(maxValue);
+        return new Random().nextInt(maxValue + 1);
     }
 }

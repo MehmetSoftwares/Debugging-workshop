@@ -1,0 +1,15 @@
+IntelliJ IDEA debug – solve issues
+De tre fejl>
+
+1.Skibet bliver kun placeret horisontalt, hvorfor ikke vertikalt? 
+
+Fejlen sker fordi koden altid vælger en slutposition, der ligger på samme række (samme Y-værdi). Derfor ender skibet altid vandret. Den del af koden, der burde vælge mellem lodret og vandret, virker ikke rigtigt. Variablen, der styrer om retningen skal være horisontal eller vertikal, ændrer start- og slutkoordinaterne forkert.
+
+2.Beskeden Ship sunk! Kommer aldrig selvom skibet er ramt tre gange? 
+
+isSunk() returnerer hitCount > BATTLESHIP_LENGTH. Et skib med length=3 bliver først betragtet sunk ved hitCount >= 4. Derfor vises aldrig “Ship sunk!” efter præcis tre hits.
+
+Fix : Jeg sætter >= ind i stedet for >
+
+3.Hvorfor opstår ArrayIndexOutOfBoundsException?
+Når fejlen opstår, er det fordi programmet prøver at placere skibet uden for spillepladen. Når startpunkt + længden på skibet går udenfor grænsen på arrays, fx index 10 på en 0-9 række, så crasher programmet. (screenshot 8) 
